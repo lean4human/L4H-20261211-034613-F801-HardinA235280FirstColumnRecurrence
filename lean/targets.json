@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-034613-F801-HardinA235280FirstColumnRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)=T(n,1)$ be the number of $(n+1)\\times 2$ arrays $x$ with entries in $\\{0,1,2,3,4\\}$ such that every pair of consecutive rows satisfies\n\n$$\n\\bigl|(x_{r,1}+x_{r+1,2})-(x_{r,2}+x_{r+1,1})\\bigr|=5\n\\qquad (1\\le r\\le n).\n$$\n\nDoes the following recurrence hold for every integer $n\\ge 5$?\n\n$$\na(n)=10a(n-2)-24a(n-4).\n$$",
+          "title": "Hardin’s first-column recurrence conjecture for OEIS A235280",
+          "value": "The recurrence gives a rule for computing the first-column counts from the first four values."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，记 $a(n)=T(n,1)$ 为满足下列条件的 $(n+1)\\times 2$ 阵列 $x$ 的个数。阵列元素取自 $\\{0,1,2,3,4\\}$，每对相邻行都满足\n\n$$\n\\bigl|(x_{r,1}+x_{r+1,2})-(x_{r,2}+x_{r+1,1})\\bigr|=5\n\\qquad (1\\le r\\le n).\n$$\n\n下列递推式是否对每个整数 $n\\ge 5$ 都成立？\n\n$$\na(n)=10a(n-2)-24a(n-4).\n$$",
+          "title": "Hardin 关于 OEIS A235280 首列的四阶递推猜想",
+          "value": "这条递推式给出了由前四项计算其余首列计数的规则。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "The first-column line under FORMULA, following the heading that describes the column formulas as empirical. In the preserved HTML, the heading is on line 265 and the formula is on line 269. The entry defines the array count on line 131 and gives the offset on line 186.",
+        "path": "README.md",
+        "prior_credit": "The entry credits R. H. Hardin and is dated 5 January 2014. The earliest appearance of this recurrence remains unverified. The TrureTuring contributors formalized the alternating row profile count and the common order-nine recurrence for the table.",
+        "revision": "b3742aab3b6a0874f285df6a26cdfb62c92ead3b",
+        "sha256": "26f9243253fb32b0285a2bcf680ce8036d42bbed2936e8b487d8a2c1a65782c1"
+      },
+      "state": "preparing",
+      "target_digest": "e722e6f1764542720e0da8d1234f2b29e09675503e248133ff5c5586653d7153"
+    }
+  }
 }
