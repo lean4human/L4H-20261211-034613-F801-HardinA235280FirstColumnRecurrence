@@ -24,6 +24,30 @@
           "value": "这条递推式给出了由前四项计算其余首列计数的规则。"
         }
       },
+      "review": {
+        "boundary_cases": "The block row iterator includes the two end pairs whenever both exist and has one pair at count index one. The first recurrence window has base one and left-hand index five.",
+        "correspondence": {
+          "conclusion": "The Lean equality is exactly the signed fourth-order recurrence with coefficients ten and negative twenty-four at lags two and four.",
+          "correspondence": "Shift the left-hand index down by four to obtain the Lean base index. The row and column positions differ only by the change from one-based to zero-based numbering.",
+          "definitions": "The first-column count is the finite cardinality of indexed arrays with two columns and entries zero through four that satisfy the absolute diagonal-sum difference condition.",
+          "hypotheses": "The base takes every positive natural index, corresponding to every left-hand integer index starting at five. Every contiguous block is constrained.",
+          "reviewer": "site-review-e8lfXKBkXYfgu2BgI1xRsp2ABx5B_XsCO3QT6X5svSM",
+          "scope": "The target covers the entire separately stated first-column formula. The alphabet comparison, square diagonal and common ninth-order recurrence have distinct source locations and statements.",
+          "source_statement": "The original question is the empirical first-column formula in A235280. The definition, positive table offset and recurrence are all present in the preserved entry."
+        },
+        "dependencies": "The target imports Mathlib and defines the literal count locally. Its proof obligation is the recurrence stated in the preserved OEIS entry.",
+        "domains": "Counts are indexed by positive integers and represented in Lean by positive natural indices. Grid entries range over the five integers zero through four. Both signed differences are computed over the integers.",
+        "evidence": {
+          "audit_sha256": "dda84a6df9a7b5cb7b18023f828693cba1cd5ef46613f9bf6ec85cbc8455f99d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b94e4433b76ad43bdaa4f9ad0308d039f0a58962d1115bbdd84845bfe4f3762d"
+        },
+        "nonvacuity": "The alternating rows zero, two and three, zero give a legal two-column grid at every positive index. The lower bound admits every full recurrence window.",
+        "preparer": "site-publication-b3742aab3b6a0874f285df6a26cdfb62c92ead3b",
+        "reviewer": "site-review-e8lfXKBkXYfgu2BgI1xRsp2ABx5B_XsCO3QT6X5svSM",
+        "source_sha256": "26f9243253fb32b0285a2bcf680ce8036d42bbed2936e8b487d8a2c1a65782c1",
+        "target_digest": "e722e6f1764542720e0da8d1234f2b29e09675503e248133ff5c5586653d7153"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "b3742aab3b6a0874f285df6a26cdfb62c92ead3b",
         "sha256": "26f9243253fb32b0285a2bcf680ce8036d42bbed2936e8b487d8a2c1a65782c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e722e6f1764542720e0da8d1234f2b29e09675503e248133ff5c5586653d7153"
     }
   }
