@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)=T(n,1)$ be the number of $(n+1)\\times 2$ arrays $x$ with entries in $\\{0,1,2,3,4\\}$",
+      "id": "indexed-array-count",
+      "lean_fragment": "  let a : ℕ → ℤ := fun n =>\n    (Nat.card {grid : Fin (n + 1) × Fin 2 → Fin 5 //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every pair of consecutive rows satisfies\n\n$$\n\\bigl|(x_{r,1}+x_{r+1,2})-(x_{r,2}+x_{r+1,1})\\bigr|=5\n\\qquad (1\\le r\\le n).\n$$",
+      "id": "adjacent-block-condition",
+      "lean_fragment": "      ∀ (r : Fin n) (c : Fin 1),\n        Int.natAbs\n          (((grid (r.castSucc, c.castSucc)).val : ℤ) +\n            ((grid (r.succ, c.succ)).val : ℤ) -\n            (((grid (r.castSucc, c.succ)).val : ℤ) +\n              ((grid (r.succ, c.castSucc)).val : ℤ))) = 5} : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following recurrence hold for every integer $n\\ge 5$?\n\n$$\na(n)=10a(n-2)-24a(n-4).\n$$",
+      "id": "positive-base-recurrence",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n → a (n + 4) = 10 * a (n + 2) - 24 * a n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each indexed array is counted once. The block condition and the signed recurrence are evaluated over the integers. The first full recurrence window uses indices $1$ through $5$.",
+      "id": "counting-arithmetic-and-first-window",
+      "lean_fragment": "  let a : ℕ → ℤ := fun n =>\n    (Nat.card {grid : Fin (n + 1) × Fin 2 → Fin 5 //\n      ∀ (r : Fin n) (c : Fin 1),\n        Int.natAbs\n          (((grid (r.castSucc, c.castSucc)).val : ℤ) +\n            ((grid (r.succ, c.succ)).val : ℤ) -\n            (((grid (r.castSucc, c.succ)).val : ℤ) +\n              ((grid (r.succ, c.castSucc)).val : ℤ))) = 5} : ℤ)\n  ∀ n : ℕ, 1 ≤ n → a (n + 4) = 10 * a (n + 2) - 24 * a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b3742aab3b6a0874f285df6a26cdfb62c92ead3b",
+  "reading": {
+    "en": {
+      "contribution": "The statement gives the exact width-two counting rule and asks whether the fourth-order recurrence holds at every index where its three terms are defined.",
+      "credit": "The A235280 entry credits R. H. Hardin and is dated 5 January 2014. It lists the first-column formula under its empirical heading. TrureTuring contributors formalized the general profile count and a separate common ninth-order recurrence for the table.",
+      "motivation": "Hardin’s table counts constant-stress arrays of varying sizes. A recurrence for the two-column slice would let readers compute all of its later counts from the first four values.",
+      "statement": "For each positive integer $n$, let $a(n)=T(n,1)$ be the number of $(n+1)\\times 2$ arrays $x$ with entries in $\\{0,1,2,3,4\\}$ such that every pair of consecutive rows satisfies\n\n$$\n\\bigl|(x_{r,1}+x_{r+1,2})-(x_{r,2}+x_{r+1,1})\\bigr|=5\n\\qquad (1\\le r\\le n).\n$$\n\nDoes the following recurrence hold for every integer $n\\ge 5$?\n\n$$\na(n)=10a(n-2)-24a(n-4).\n$$",
+      "title": "Hardin’s first-column recurrence conjecture for OEIS A235280"
+    },
+    "zh": {
+      "contribution": "题面明确了两列阵列的计数条件，并询问在递推各项均有定义的每个指标上，这个四阶等式是否成立。",
+      "credit": "A235280 条目署名 R. H. Hardin，署期为 2014 年 1 月 5 日，首列公式列在经验公式栏下。TrureTuring 贡献者形式化了一般的行轮廓计数，并证明了数表另有一条共用九阶递推。",
+      "motivation": "Hardin 的数表按尺寸计数满足恒应力条件的阵列。若两列阵列的首列计数满足这条递推，就可以从前四项算出所有后续项。",
+      "statement": "对每个正整数 $n$，记 $a(n)=T(n,1)$ 为满足下列条件的 $(n+1)\\times 2$ 阵列 $x$ 的个数。阵列元素取自 $\\{0,1,2,3,4\\}$，每对相邻行都满足\n\n$$\n\\bigl|(x_{r,1}+x_{r+1,2})-(x_{r,2}+x_{r+1,1})\\bigr|=5\n\\qquad (1\\le r\\le n).\n$$\n\n下列递推式是否对每个整数 $n\\ge 5$ 都成立？\n\n$$\na(n)=10a(n-2)-24a(n-4).\n$$",
+      "title": "Hardin 关于 OEIS A235280 首列的四阶递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-034613-F801-HardinA235280FirstColumnRecurrence",
+  "review_scope": {
+    "boundary_cases": "The block row iterator includes the two end pairs whenever both exist and has one pair at count index one. The first recurrence window has base one and left-hand index five.",
+    "correspondence": {
+      "conclusion": "The Lean equality is exactly the signed fourth-order recurrence with coefficients ten and negative twenty-four at lags two and four.",
+      "correspondence": "Shift the left-hand index down by four to obtain the Lean base index. The row and column positions differ only by the change from one-based to zero-based numbering.",
+      "definitions": "The first-column count is the finite cardinality of indexed arrays with two columns and entries zero through four that satisfy the absolute diagonal-sum difference condition.",
+      "hypotheses": "The base takes every positive natural index, corresponding to every left-hand integer index starting at five. Every contiguous block is constrained.",
+      "reviewer": "site-review-e8lfXKBkXYfgu2BgI1xRsp2ABx5B_XsCO3QT6X5svSM",
+      "scope": "The target covers the entire separately stated first-column formula. The alphabet comparison, square diagonal and common ninth-order recurrence have distinct source locations and statements.",
+      "source_statement": "The original question is the empirical first-column formula in A235280. The definition, positive table offset and recurrence are all present in the preserved entry."
+    },
+    "dependencies": "The target imports Mathlib and defines the literal count locally. Its proof obligation is the recurrence stated in the preserved OEIS entry.",
+    "domains": "Counts are indexed by positive integers and represented in Lean by positive natural indices. Grid entries range over the five integers zero through four. Both signed differences are computed over the integers.",
+    "nonvacuity": "The alternating rows zero, two and three, zero give a legal two-column grid at every positive index. The lower bound admits every full recurrence window.",
+    "preparer": "site-publication-b3742aab3b6a0874f285df6a26cdfb62c92ead3b",
+    "reviewer": "site-review-e8lfXKBkXYfgu2BgI1xRsp2ABx5B_XsCO3QT6X5svSM",
+    "source_sha256": "26f9243253fb32b0285a2bcf680ce8036d42bbed2936e8b487d8a2c1a65782c1",
+    "target_digest": "e722e6f1764542720e0da8d1234f2b29e09675503e248133ff5c5586653d7153"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "The first-column line under FORMULA, following the heading that describes the column formulas as empirical. In the preserved HTML, the heading is on line 265 and the formula is on line 269. The entry defines the array count on line 131 and gives the offset on line 186.",
+    "path": "README.md",
+    "prior_credit": "The entry credits R. H. Hardin and is dated 5 January 2014. The earliest appearance of this recurrence remains unverified. The TrureTuring contributors formalized the alternating row profile count and the common order-nine recurrence for the table.",
+    "revision": "b3742aab3b6a0874f285df6a26cdfb62c92ead3b",
+    "sha256": "26f9243253fb32b0285a2bcf680ce8036d42bbed2936e8b487d8a2c1a65782c1"
+  },
+  "source_digest": "26f9243253fb32b0285a2bcf680ce8036d42bbed2936e8b487d8a2c1a65782c1",
+  "sources": {
+    "README.md": {
+      "sha256": "26f9243253fb32b0285a2bcf680ce8036d42bbed2936e8b487d8a2c1a65782c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℤ := fun n =>\n    (Nat.card {grid : Fin (n + 1) × Fin 2 → Fin 5 //\n      ∀ (r : Fin n) (c : Fin 1),\n        Int.natAbs\n          (((grid (r.castSucc, c.castSucc)).val : ℤ) +\n            ((grid (r.succ, c.succ)).val : ℤ) -\n            (((grid (r.castSucc, c.succ)).val : ℤ) +\n              ((grid (r.succ, c.castSucc)).val : ℤ))) = 5} : ℤ)\n  ∀ n : ℕ, 1 ≤ n → a (n + 4) = 10 * a (n + 2) - 24 * a n\n",
+    "state": "preparing",
+    "target_digest": "e722e6f1764542720e0da8d1234f2b29e09675503e248133ff5c5586653d7153"
+  },
+  "target_id": "proposition"
+}
