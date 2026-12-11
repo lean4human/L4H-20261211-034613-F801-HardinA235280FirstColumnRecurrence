@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At count index one the grid has two rows and two columns, which is the first table entry in the first column.",
+      "clause": "indexed-array-count",
+      "conclusion": "Taking the finite cardinality and coercing it to an integer produces the first-column value counted in the source.",
+      "definitions": "The first finite factor indexes n plus one rows, the second indexes exactly two columns, and the output Fin type represents the five allowed entries.",
+      "dependencies": "The count uses finite function types and finite cardinality from Mathlib. The fixed upstream literal count has the same parameters.",
+      "hypotheses": "The grid is filtered by the adjacent block condition. Each member of the subtype is a whole grid with the entries at their given positions.",
+      "nonvacuity": "The two rows with entries zero and two, then three and zero, make a legal grid at count index one.",
+      "quantifiers": "The count is defined uniformly at each index used in the recurrence. The positive base bound ensures that all three count arguments are positive.",
+      "scope_and_credit": "This definition specializes Hardin’s table to its first column with the original five-element alphabet and stress five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last adjacent row pairs are both included. A two-row grid contributes exactly one block condition.",
+      "clause": "adjacent-block-condition",
+      "conclusion": "The natural-valued absolute value of the signed integer difference is required to equal five at each legal block position.",
+      "definitions": "The casts select the upper row and left column, and the successor indices select the lower row and right column.",
+      "dependencies": "The condition uses the finite index operations and integer absolute value. It places exactly the constraint in the source definition on the counted grids.",
+      "hypotheses": "The main diagonal adds upper left to lower right. The antidiagonal adds upper right to lower left, with both sums cast into integer arithmetic.",
+      "nonvacuity": "Alternating the rows with entries zero and two and the rows with entries three and zero gives absolute diagonal difference five at every row pair.",
+      "quantifiers": "The row iterator covers the n adjacent row pairs. The sole starting column covers the one width-two block for each such row pair.",
+      "scope_and_credit": "The adjacent block rule is from the definition of A235280. Specializing it to two columns keeps its absolute-value condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At base index one the target compares the fifth value with ten times the third value minus twenty-four times the first value.",
+      "clause": "positive-base-recurrence",
+      "conclusion": "The coefficient at lag two is ten and the coefficient at lag four is negative twenty-four. The target asserts the recurrence in the affirmative direction.",
+      "definitions": "Adding four to the Lean base index gives the left-hand index. The terms two and four steps earlier become the base plus two and the base itself.",
+      "dependencies": "The equality uses the integer first-column count defined in the target. It is a separate proof obligation from any common recurrence of the table.",
+      "hypotheses": "The table starts at index one. The displayed longest lag is four, so five is the first left-hand index with every term defined.",
+      "nonvacuity": "Base index one is admissible, and every integer left-hand index at least five has a unique natural base index obtained by subtracting four.",
+      "quantifiers": "The source asks for every integer left-hand index at least five. The Lean quantifier ranges over natural base indices at least one.",
+      "scope_and_credit": "The coefficients and lags come from Hardin’s separately stated empirical formula for column one on the A235280 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base zero is excluded by the positive bound. Base one gives the complete first window, with the natural-to-integer coercion applied to each cardinality.",
+      "clause": "counting-arithmetic-and-first-window",
+      "conclusion": "The first window spans indices one to five, and the recurrence uses the values at its first, third and fifth positions.",
+      "definitions": "Cardinality counts indexed grids. The diagonal subtraction is integer subtraction before absolute value, and the cardinalities are coerced to integers before the recurrence.",
+      "dependencies": "Finite cardinality, the integer coercion and the displayed formula provide all operations needed to state this obligation.",
+      "hypotheses": "The offset one and lag four determine the base bound. The integers allow both diagonal differences and the signed recurrence subtraction.",
+      "nonvacuity": "The source table lists forty at the first index, two hundred eight at the third, and one thousand one hundred twenty at the fifth.",
+      "quantifiers": "Each complete grid contributes one element to the counted subtype, and the same definition is evaluated at each index of every allowed recurrence window.",
+      "scope_and_credit": "The window convention is derived from the offset of Hardin’s table and the lags in his first-column formula.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b94e4433b76ad43bdaa4f9ad0308d039f0a58962d1115bbdd84845bfe4f3762d",
+  "repository": "lean4human/L4H-20261211-034613-F801-HardinA235280FirstColumnRecurrence",
+  "reviewer_operation": "site-review-e8lfXKBkXYfgu2BgI1xRsp2ABx5B_XsCO3QT6X5svSM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The preserved A235280 entry defines the indexed counts, gives offset one, labels the column formulas empirical, and sets out the first-column recurrence on its own line. The frozen manuscript retains the complete array definition, the condition on every contiguous block, integer arithmetic and the full recurrence from the first available window. The Lean target preserves all of these by treating the left-hand index as the positive base plus four. Hardin receives source credit, and the linked upstream profile-count result supplies background.",
+  "source_digest": "26f9243253fb32b0285a2bcf680ce8036d42bbed2936e8b487d8a2c1a65782c1",
+  "target_id": "proposition"
+}
